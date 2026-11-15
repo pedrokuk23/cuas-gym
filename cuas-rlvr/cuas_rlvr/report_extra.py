@@ -2,7 +2,7 @@
 
     python3 -m cuas_rlvr.report_extra --results results/v2 --latency results/latency --data data/gym2 --out out/tables/v2
 
-Writes q38.tex (Table S11: 27B zero-shot on the NVFP4/vLLM backend against the geometric heuristic, the supervised 7B
+Writes q38.tex (27B zero-shot on the NVFP4/vLLM backend against the geometric heuristic, the supervised 7B
 checkpoint and the seed-averaged 7B GRPO model). Prints: 27B zero-shot on the NF4 training backend against the
 NVFP4/vLLM run (paired bootstrap), 27B SFT against SFT+GRPO and against zero-shot, single-request latencies, and the
 use of the unseen acoustic array (valid answers only) on the decisive instances of the unseen-sensor split.
@@ -36,7 +36,7 @@ def diff_tex(t):
 
 
 def q38_table(results):
-    """Rows of Table S11: validity, mean QR with CI, mean answer length and three paired differences per split."""
+    """Rows of q38.tex: validity, mean QR with CI, mean answer length and three paired differences per split."""
     lines = []
     for sp in SPLITS:
         b, geo, sft = _llm(results, "q38_27b", "base", sp), _geo(results, sp), _llm(results, "v2_q7b", "sft", sp)

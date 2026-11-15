@@ -1,4 +1,4 @@
-"""Checks of the physics module against independent references (Table S2 of the supplementary material).
+"""Checks of the physics module against independent references (Table 9 of the article).
 
     python3 -m cuas_gym.physics.tests.validation_table [--latex out.tex]
 

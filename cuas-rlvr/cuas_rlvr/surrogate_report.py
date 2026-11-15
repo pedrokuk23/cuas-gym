@@ -1,4 +1,4 @@
-"""Tables of the learned-surrogate baseline and of the results by threat (supplementary material).
+"""Tables of the learned-surrogate baseline and of the results by threat (Table 4 and Appendix B of the article).
 
     python3 -m cuas_rlvr.surrogate_report --results results/v2 --data data/gym2 --out out/tables/v2
 """

@@ -1,4 +1,4 @@
-"""Answer length, latency and amortized time of the language-model planners (Table 4 of the article).
+"""Answer length, latency and amortized time of the language-model planners (Table 5 of the article).
 
     python3 -m cuas_rlvr.cost_table --results results/v2 --latency results/latency --out out/tables/v2
 

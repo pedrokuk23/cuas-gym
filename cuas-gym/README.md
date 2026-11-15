@@ -29,7 +29,7 @@ engine stores the lowest visible target height, and sensors that need line of si
 is above it. Each sensor type then maps range, geometry, environment and target to a detection probability (radar:
 radar equation and Shnidman's Swerling approximation; EO/IR: point-target contrast model; passive RF and Remote ID:
 link budget with free-space and knife-edge diffraction loss; acoustic: spreading, air absorption, barrier and ground
-attenuation). The equations and parameters are in the supplementary material of the article.
+attenuation). The equations and parameters are in Appendix A of the article.
 
 ## Install
 
@@ -84,7 +84,7 @@ python3 -m cuas_gym.eval_api --base-url <OpenAI-compatible URL> --model <name> -
 python3 -m cuas_gym.cli generate --split train --n 300 --version 2 --out data/gym2
 python3 -m cuas_gym.regen_check --data data/gym2            # recompute every stored matrix and compare (520/520 identical)
 python3 -m cuas_gym.physics.tests.test_models               # unit checks of the sensor models
-python3 -m cuas_gym.physics.tests.validation_table          # Table S2: checks against independent references
+python3 -m cuas_gym.physics.tests.validation_table          # Table 9: checks against independent references
 python3 -m cuas_gym.physics.tests.boulder --tile <Copernicus N39 W106 tile>   # MathWorks Boulder radar example
 ```
 

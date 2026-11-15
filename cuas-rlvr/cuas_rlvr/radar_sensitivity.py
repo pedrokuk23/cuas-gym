@@ -1,4 +1,4 @@
-"""Sensitivity of the benchmark to the radar detection curve (supplementary material, Section S1).
+"""Sensitivity of the benchmark to the radar detection curve (Appendix A of the article).
 
 The physics module obtains the radar detection probability by inverting Shnidman's approximation between P_d = 0.1 and
 0.99 and continues it with empirical tails outside that range. This script recomputes every test detection matrix with

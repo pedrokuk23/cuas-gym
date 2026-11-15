@@ -1,4 +1,4 @@
-"""Training curves of GRPO for the three base models (Fig. 3 of the OJ-CS article).
+"""Training curves of GRPO for the three base models (Fig. 2 of the article).
 
 Reads ckpt/<run>/log.jsonl (one line per GRPO step: mean sampled quality ratio 'qr' and valid fraction 'valid')
 and draws, for each base model, the mean over the seeds (line) and the range over seeds (band) for the

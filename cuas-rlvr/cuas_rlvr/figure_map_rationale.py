@@ -7,7 +7,7 @@ on the map (site numbers) and the network, quality ratio, and verified cost of e
         --panel "7B, names=named:results/v2/mlx_v2_q7b_grpo_s0_test_sensor.jsonl" \
         --panel "7B, properties=anon:results/v2/mlx_v2anon_q7b_grpo_s0_test_sensor.jsonl" \
         --out paper_artifacts/figures/map_7b.pdf
-    # Fig. 2: unseen-terrain instance, the two trained 27B planners and the completed geometric heuristic
+    # Fig. 3: unseen-terrain instance, the two trained 27B planners and the completed geometric heuristic
     python3 -m cuas_rlvr.figure_map_rationale --data data/gym2 --iid test_terrain-000002 \
         --panel "27B, names=named:results/v2/mlx_q38_27b_grpo_s0_test_terrain.jsonl" \
         --panel "27B, properties=anon:results/v2/mlx_q38_27banon_grpo_s0_test_terrain.jsonl" \

@@ -3,8 +3,7 @@
 This repository holds everything behind the article
 
 > P. Kukulka de Albuquerque, A. R. Kuroswiski, L. Galembeck and E. C. de F. Morais, *Learning to Plan Heterogeneous
-> Counter-UAS Sensor Networks Over Terrain With Physics-Verified Rewards*, submitted to the IEEE Open Journal of the
-> Computer Society, 2026.
+> Counter-UAS Sensor Networks Over Terrain With Physics-Verified Rewards*, submitted for publication, 2026.
 
 It has two parts, in two folders of this single repository:
 
