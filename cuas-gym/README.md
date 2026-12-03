@@ -16,7 +16,7 @@ coordinates, elevation, height above the region's median and horizon angle in ei
 
 **Needs:** Python ≥ 3.9 and numpy. Nothing else is needed to load the released instances, score answers, compute the
 rewards, run the baselines and build the supervised data. Generating instances and recomputing their detection
-matrices also use only numpy, with the Copernicus tile S24 W046 shipped in `data/dem/`.
+matrices also use only numpy, with the Copernicus tiles S24 W046 (regions A and B) and N39 W106 (region C) shipped in `data/dem/`.
 
 ## How the detection matrix is computed
 
@@ -60,6 +60,7 @@ the standard instances); invalid answers (unknown site or type, repeated placeme
 |---|---|---|
 | `data/gym` | 1: default sensor parameters | train 300, test_id 60, test_terrain 60, test_sensor 60, test_scale 40 |
 | `data/gym2` | 2: one variant per sensor type, cost growing with performance, data-sheet range in the prompt | same |
+| `data/gym2_tile2` | 2 | test_tile2 60 (distant tile, added in the revision of the article) |
 
 Each instance is three files: `<iid>.json` (geometry, sites with terrain attributes, inventory, budget, altitude,
 weights, drone), `<iid>.npz` (detection matrix `P[config, cell]`, cell weights, cell centres) and `<iid>.ref.json`
@@ -72,6 +73,7 @@ weights, drone), `<iid>.npz` (detection matrix `P[config, cell]`, cell weights, 
 | test_terrain | B: Serra do Mar and coast (steep) | same | 10–18 | 8–22 |
 | test_sensor | A | + acoustic array (never in training) | 10–18 | 8–22 |
 | test_scale | A | same | 28–40 | 30–50 |
+| test_tile2 | C: Colorado Front Range, Copernicus tile N39 W106 (high plains, foothills, mountains) | radar, EO/IR, Remote ID, RF | 10–18 | 8–22 |
 
 ## Commands
 

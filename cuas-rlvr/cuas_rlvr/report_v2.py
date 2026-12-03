@@ -1,4 +1,4 @@
-"""Tables, statistics and figures for the version-2 experiments (three GRPO seeds and the anonymized inventory).
+"""Tables, statistics and figures for the version-2 experiments (GRPO seeds 0-2; seeds 3-4 of the 8B model when present; anonymized inventory).
 
     python3 -m cuas_rlvr.report_v2 --results results/v2 --data data/gym2 --ckpt ckpt --out out
 """
@@ -10,7 +10,7 @@ import numpy as np
 
 from .report import SPLITS, NAMES, _geo, _llm, ci, paired
 
-SEEDS = (0, 1, 2)
+SEEDS = (0, 1, 2, 3, 4)   # every seed whose output file exists is used (8B: five, others: three)
 
 
 def seed_matrix(results, tag, sp, seeds=SEEDS):
@@ -43,7 +43,7 @@ def llm_table_v2(results, tag="v2_q7b", anon_tag="v2anon_q7b", base_name="Qwen2.
         ids, Q, V = seed_matrix(results, tag, sp)
         per_seed = Q.mean(0); per_inst = Q.mean(1)
         lo, hi = ci(per_inst)
-        rows.append(("+ SFT + GRPO (3 seeds)", f"{100 * V.mean():.0f}",
+        rows.append((f"+ SFT + GRPO ({Q.shape[1]} seeds)", f"{100 * V.mean():.0f}",
                      f"{per_seed.mean():.3f} $\\pm$ {per_seed.std(ddof=1):.3f} [{lo:.3f}, {hi:.3f}]", f"{per_inst.min():.2f}"))
         if _llm(results, anon_tag, "grpo_s0", sp) is not None:
             ids, Q, V = seed_matrix(results, anon_tag, sp)
@@ -96,7 +96,7 @@ def curves_v2(ckpt, out_png, tag="v2_q7b", anon_tag="v2anon_q7b", w=25):
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     fig, axes = plt.subplots(1, 2, figsize=(7.0, 2.4), dpi=300)
-    runs = [(f"{tag}_grpo_s{s}", f"named, seed {s}") for s in SEEDS] + [(f"{anon_tag}_grpo_s{s}", f"anonymized, seed {s}") for s in SEEDS]
+    runs = [(f"{tag}_grpo_s{s}", f"named, seed {s}") for s in (0, 1, 2)] + [(f"{anon_tag}_grpo_s{s}", f"anonymized, seed {s}") for s in (0, 1, 2)]
     colors = ["#1f5fa8", "#4f8fd0", "#9ec1e8", "#c4572a", "#e08a5a", "#f2bf9a"]
     for (name, label), c in zip(runs, colors):
         f = os.path.join(ckpt, name, "log.jsonl")

@@ -76,6 +76,8 @@ def main():
     ap.add_argument("--data", default="data/gym2"); ap.add_argument("--out", default="results/v2/surrogate")
     ap.add_argument("--mode", default="properties", choices=["names", "properties"])
     ap.add_argument("--rows", type=int, default=2_000_000); ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--test-data", help="folder of the test splits (default: --data)")
+    ap.add_argument("--splits", nargs="+", default=SPLITS)
     a = ap.parse_args()
     from sklearn.ensemble import HistGradientBoostingRegressor
     rng = np.random.default_rng(a.seed)
@@ -95,9 +97,10 @@ def main():
     t_fit = time.time() - t0
     os.makedirs(a.out, exist_ok=True)
     rows_out = []
-    for sp in SPLITS:
-        for iid in ids(a.data, sp):
-            inst, v = load(a.data, iid)
+    td = a.test_data or a.data
+    for sp in a.splits:
+        for iid in ids(td, sp):
+            inst, v = load(td, iid)
             t1 = time.time()
             Ph = np.clip(m.predict(features(inst, a.mode)), 0.0, 1.0).reshape(inst.P.shape)
             S = greedy(_V(v, Ph))
@@ -106,10 +109,11 @@ def main():
             mae = float(np.abs(Ph - inst.P).mean())
             rows_out.append({"iid": iid, "split": sp, "qr": F / Fs, "valid": 1, "mae": mae, "time_s": dt,
                              "action": json.dumps(v.action_of(S))})
-    f = os.path.join(a.out, f"surrogate_{a.mode}_s{a.seed}.csv")
+    suffix = "" if a.splits == SPLITS else "_" + "_".join(a.splits)
+    f = os.path.join(a.out, f"surrogate_{a.mode}_s{a.seed}{suffix}.csv")
     with open(f, "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows_out[0])); w.writeheader(); w.writerows(rows_out)
-    for sp in SPLITS:
+    for sp in a.splits:
         q = [r["qr"] for r in rows_out if r["split"] == sp]; e = [r["mae"] for r in rows_out if r["split"] == sp]
         tt = [r["time_s"] for r in rows_out if r["split"] == sp]
         print(f"{a.mode} s{a.seed} {sp}: QR {np.mean(q):.3f}  MAE(P) {np.mean(e):.3f}  {np.mean(tt):.2f} s/instance")

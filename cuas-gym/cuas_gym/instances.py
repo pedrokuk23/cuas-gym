@@ -27,7 +27,11 @@ DEM_DIR = os.environ.get("CUAS_DEM_DIR", os.path.normpath(os.path.join(_HERE, ".
 REGIONS = {
     "A": {"lat": (-23.42, -23.05), "lon": (-45.95, -45.25)},
     "B": {"lat": (-23.80, -23.48), "lon": (-45.85, -45.15)},
+    # C: a distant tile (Copernicus N39 W106, Colorado Front Range west of Denver): high plains, foothills and
+    # mountains, used only for testing
+    "C": {"lat": (39.45, 39.92), "lon": (-105.55, -105.10), "tile": "N39_00_W106"},
 }
+TILE_A = "S24_00_W046"
 
 # Splits of the benchmark (see the article's Section III). 'types' = sensor types the inventory is drawn from.
 SPLITS = {
@@ -36,9 +40,10 @@ SPLITS = {
     "test_terrain": {"region": "B", "types": ["radar", "eo", "rid", "rf"], "sites": (10, 18), "budget": (8, 22)},
     "test_sensor":  {"region": "A", "types": ["radar", "eo", "rid", "rf", "ac"], "sites": (10, 18), "budget": (8, 22), "force": "ac"},
     "test_scale":   {"region": "A", "types": ["radar", "eo", "rid", "rf"], "sites": (28, 40), "budget": (30, 50)},
+    "test_tile2":   {"region": "C", "types": ["radar", "eo", "rid", "rf"], "sites": (10, 18), "budget": (8, 22)},
 }
 # disjoint seed ranges so that no test instance repeats a training instance
-SEED_OFFSET = {"train": 0, "test_id": 1_000_000, "test_terrain": 2_000_000, "test_sensor": 3_000_000, "test_scale": 4_000_000}
+SEED_OFFSET = {"train": 0, "test_id": 1_000_000, "test_terrain": 2_000_000, "test_sensor": 3_000_000, "test_scale": 4_000_000, "test_tile2": 5_000_000}
 
 CELL = 300.0          # grid cell (m)
 ALTS = (60, 90, 120)  # target altitude AGL (m)
@@ -77,24 +82,25 @@ class Instance:
         return d
 
 
-def _tile():
+def _tile(key=TILE_A):
     if not os.path.isdir(DEM_DIR):
         raise RuntimeError(f"no terrain folder {DEM_DIR}: put the Copernicus GLO-30 tile there (or set CUAS_DEM_DIR), e.g. "
                            "cuas_gym.physics.terrain.download_copernicus('Copernicus_DSM_COG_10_S24_00_W046_00_DEM', DEM_DIR)")
     for f in sorted(os.listdir(DEM_DIR)):
-        if f.endswith(".tif"):
+        if f.endswith(".tif") and key in f:
             return Tile(os.path.join(DEM_DIR, f))
-    raise RuntimeError(f"no GeoTIFF tile in {DEM_DIR}")
+    raise RuntimeError(f"no GeoTIFF tile {key} in {DEM_DIR}")
 
 
-_TILE = None
+_TILES = {}
+_REGION = ["A"]   # region of the instance being generated or recomputed
 
 
-def tile():
-    global _TILE
-    if _TILE is None:
-        _TILE = _tile()
-    return _TILE
+def tile(region=None):
+    key = REGIONS[region or _REGION[0]].get("tile", TILE_A)
+    if key not in _TILES:
+        _TILES[key] = _tile(key)
+    return _TILES[key]
 
 
 class _Local:
@@ -154,6 +160,7 @@ def generate(seed=0, split="train", compute=True, version=1):
     cfg = SPLITS[split]
     rng = np.random.default_rng(SEED_OFFSET[split] + int(seed))
     reg = REGIONS[cfg["region"]]
+    _REGION[0] = cfg["region"]
     for _ in range(200):  # reject regions mostly over the sea
         lat0, lon0 = rng.uniform(*reg["lat"]), rng.uniform(*reg["lon"])
         pr = _Local(lat0, lon0)
@@ -236,6 +243,7 @@ def scenario_dict(inst):
 def compute_matrix(inst):
     """Detection probability of every configuration in every ROI cell, by the physics module (terrain LOS on the full-
     resolution DEM, sensor models with their default parameters)."""
+    _REGION[0] = SPLITS[inst.split]["region"]
     st = Study(Scenario(scenario_dict(inst)), [tile()], download=False)
     g, layers = st.layers(sensors=st.scn.sensors, alt=inst.alt)
     idx = g.idx

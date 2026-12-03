@@ -39,4 +39,4 @@ and detection matrices derive from the Copernicus DEM GLO-30 (Â© DLR e.V. 2010â€
 
 ## Citation
 
-See `CITATION.cff`. Version 1.0.2 of this repository is archived on Zenodo: https://doi.org/10.5281/zenodo.23871976
+See `CITATION.cff`. Version 1.1.0 of this repository (revision of the article: distant-tile split, sensitivity analysis, rationale check, two added 8B seeds) is archived on Zenodo; the concept DOI https://doi.org/10.5281/zenodo.23765966 always resolves to the latest version, and version 1.0.2 (the original submission) is https://doi.org/10.5281/zenodo.23871976

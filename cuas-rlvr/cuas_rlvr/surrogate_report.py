@@ -28,7 +28,7 @@ def surrogate(results, mode, seeds=(0, 1, 2)):
 def seedavg(results, tag):
     out = {}
     for sp in SPLITS:
-        runs = [_llm(results, tag, f"grpo_s{s}", sp) for s in (0, 1, 2)]
+        runs = [r for r in (_llm(results, tag, f"grpo_s{s}", sp) for s in (0, 1, 2, 3, 4)) if r is not None]
         for i in runs[0]:
             out[i] = float(np.mean([r[i]["qr"] for r in runs]))
     return out

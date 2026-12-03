@@ -17,7 +17,7 @@ import numpy as np
 from cuas_gym.cli import load
 from cuas_gym.prompt import anon_map
 from .report import NAMES, SPLITS, _geo, _llm, ci, paired
-from .report_v2 import seed_matrix
+from .report_v2 import SEEDS, seed_matrix
 
 DECISIVE = ["test_sensor-000000", "test_sensor-000041", "test_sensor-000045", "test_sensor-000051", "test_sensor-000058"]
 
@@ -89,9 +89,10 @@ def main():
     rows = [("Qwen2.5-7B names", "v2_q7b", 0), ("Qwen2.5-7B properties", "v2anon_q7b", 1), ("Qwen3-8B names", "q3_8b", 0),
             ("Qwen3-8B properties", "q3_8banon", 1), ("Qwen3.8-27B names", "q38_27b", 0), ("Qwen3.8-27B properties", "q38_27banon", 1)]
     for lab, tag, anon in rows:
-        per = [array_use(a.data, _llm(R, tag, f"grpo_s{s}", "test_sensor"), anon) for s in range(3)]
-        qd = np.mean([[_llm(R, tag, f"grpo_s{s}", "test_sensor")[i]["qr"] for i in DECISIVE] for s in range(3)])
-        print(f"{lab:24s} answers {min(x[0] for x in per)}-{max(x[0] for x in per)} decisive {sum(x[1] for x in per)}/15 QR {qd:.3f}")
+        runs = [r for r in (_llm(R, tag, f"grpo_s{s}", "test_sensor") for s in SEEDS) if r is not None]
+        per = [array_use(a.data, r, anon) for r in runs]
+        qd = np.mean([[r[i]["qr"] for i in DECISIVE] for r in runs])
+        print(f"{lab:24s} answers {min(x[0] for x in per)}-{max(x[0] for x in per)} decisive {sum(x[1] for x in per)}/{5 * len(runs)} QR {qd:.3f}")
     for lab, tag, st, anon in [("27B zero-shot NF4", "q38_27b", "basenf4", 0), ("27B SFT names", "q38_27b", "sft", 0),
                                ("27B SFT properties", "q38_27banon", "sft", 1)]:
         d = _llm(R, tag, st, "test_sensor"); u = array_use(a.data, d, anon)

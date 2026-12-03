@@ -2,7 +2,9 @@ Terrain data in this folder
 ===========================
 
 Copernicus_DSM_COG_10_S24_00_W046_00_DEM.tif: Copernicus DEM GLO-30, tile S24 W046, unmodified, used to generate the
-CUAS-Gym instances. It is subject to the Copernicus DEM licence. Required attribution, to be kept with the data and
+CUAS-Gym instances of regions A and B.
+Copernicus_DSM_COG_10_N39_00_W106_00_DEM.tif: Copernicus DEM GLO-30, tile N39 W106, unmodified, used to generate the
+distant-tile instances (region C, split test_tile2). It is subject to the Copernicus DEM licence. Required attribution, to be kept with the data and
 shown in products made with it:
 
   © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European
