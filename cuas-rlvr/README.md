@@ -46,6 +46,8 @@ figures); training needs the requirements below.
 | Copying or inferring (Section VI-B) | `python3 -m cuas_rlvr.revision.imitation` (`results/rev/imitation.json`) |
 | Sensitivity to the modeling assumptions (Table 14, Section VI-D, Appendix C-I) | `python3 -m cuas_rlvr.revision.sensitivity all` (re-scores every stored network under each variant; outputs `results/rev/sensitivity/`); altitude: `python3 -m cuas_rlvr.revision.extras altitude` |
 | Two-level bootstrap (Table 15, Appendix C-J) and extra 8B seeds | `python3 -m cuas_rlvr.revision.two_level`; seeds 3 and 4 of both 8B configurations: `SEEDS="3 4" SKIP_BASE=1 ./gpu/run_gpu.sh`, answers on the standard splits `results/v2/mlx_q3_8b*_grpo_s3_*.jsonl`, `*_s4_*.jsonl` (used automatically by `report_v2`, `report_extra`, `cost_table`, and `surrogate_report`), on the distant tile `results/rev/`, training states `results/gpu_logs/trainer_state_q3_8b*_grpo_s{3,4}.json` |
+| Observation format (Table 16, Appendix C-K) | answers with the reworded observation of `cuas_rlvr/format_eval.py`: `scripts/format_mac.sh` (Qwen2.5-7B, seeds 0-2), outputs `results/rev/mlx_*_reworded_*.jsonl`; comparison `python3 -m cuas_rlvr.revision.format` |
+| Results by threat with the two-level bootstrap (Section VI-A) | `python3 -m cuas_rlvr.revision.threat_two_level` |
 | Region-B overlap, matrix timing (Sections III-C and VII) | `python3 -m cuas_rlvr.revision.extras overlap timing` |
 | Paired differences and bootstrap intervals quoted in the text | printed by the `report_v2` commands (`mean_vs_geo`, `mean_vs_geo_complete`, `anon_vs_*`) |
 | Preliminary environment (Section VI-E) | `python3 -m cuas_rlvr.report --data data/gym --results results` |
